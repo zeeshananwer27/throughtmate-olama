@@ -1,0 +1,25 @@
+# TQ-PLT Formulation Study
+
+## Overview
+The TQ-PLT (T-Cell Quick-Platelet Therapy) project aims to develop a novel immunotherapy formulation to enhance platelet activation in patients with glioblastoma multiforme (GBM). This study evaluates the efficacy of TQ-PLT at varying concentrations (5mg, 10mg, 15mg) in vitro, focusing on T-cell proliferation and platelet aggregation.
+
+## Methodology
+- **Sample Preparation**: Human T-cells and platelets were isolated from healthy donors (n=20) and cultured in RPMI-1640 medium.
+- **TQ-PLT Dosing**: Three concentrations were tested: 5mg/mL, 10mg/mL, and 15mg/mL, administered to cell cultures for 48 hours.
+- **Measurements**:
+  - T-cell proliferation rate: Measured via MTT assay (optical density at 570nm).
+  - Platelet aggregation: Quantified using a turbidimetric aggregometer.
+- **Controls**: Untreated cells and a standard chemotherapy agent (temozolomide, 10µM) were used as controls.
+- **Statistical Analysis**: One-way ANOVA with post-hoc Tukey’s test (p<0.05).
+
+## Results
+- **5mg/mL TQ-PLT**: Increased T-cell proliferation by 20% compared to control (p=0.03). Platelet aggregation showed a 15% increase (p=0.04).
+- **10mg/mL TQ-PLT**: Enhanced T-cell proliferation by 35% (p=0.01) and platelet aggregation by 25% (p=0.02). No cytotoxicity observed.
+- **15mg/mL TQ-PLT**: T-cell proliferation increased by 40% (p=0.005), but platelet aggregation plateaued at 26% (p=0.01). Mild cytotoxicity noted in 10% of samples.
+- **Temozolomide Control**: 10% T-cell proliferation increase, 5% platelet aggregation increase, with significant cytotoxicity (p<0.01).
+
+## Discussion
+The 10mg/mL dose of TQ-PLT shows optimal efficacy, balancing T-cell proliferation and platelet aggregation without cytotoxicity. This suggests potential for clinical trials in GBM patients. The 15mg/mL dose, while effective, raises concerns due to cytotoxicity. Future studies should explore long-term effects and in vivo models to confirm these findings. TQ-PLT’s mechanism likely involves upregulation of CD8+ T-cell receptors, warranting further investigation.
+
+## Conclusion
+TQ-PLT at 10mg/mL is a promising candidate for glioblastoma immunotherapy, offering superior T-cell activation compared to temozolomide with minimal toxicity. Next steps include dose optimization and animal studies.

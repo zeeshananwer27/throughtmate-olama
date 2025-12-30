@@ -1,0 +1,59 @@
+from langchain.llms.ollama import Ollama
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain.vectorstores import FAISS
+from langchain.embeddings import OllamaEmbeddings
+from langchain.prompts import PromptTemplate
+from langchain.chains import create_retrieval_chain
+from langchain.chains.combine_documents import create_stuff_documents_chain
+
+
+llm = Ollama(model="llama3.1", base_url="http://127.0.0.1:11434")
+
+
+embed_model = OllamaEmbeddings(
+    model="llama3.1",
+    base_url='http://127.0.0.1:11434'
+)
+
+text = """
+    In the lush canopy of a tropical rainforest, two mischievous monkeys, Coco and Mango, swung from branch to branch, their playful antics echoing through the trees. They were inseparable companions, sharing everything from juicy fruits to secret hideouts high above the forest floor. One day, while exploring a new part of the forest, Coco stumbled upon a beautiful orchid hidden among the foliage. Entranced by its delicate petals, Coco plucked it and presented it to Mango with a wide grin. Overwhelmed by Coco's gesture of friendship, Mango hugged Coco tightly, cherishing the bond they shared. From that day on, Coco and Mango ventured through the forest together, their friendship growing stronger with each passing adventure. As they watched the sun dip below the horizon, casting a golden glow over the treetops, they knew that no matter what challenges lay ahead, they would always have each other, and their hearts brimmed with joy.
+    """
+
+text_splitter = RecursiveCharacterTextSplitter(chunk_size=512, chunk_overlap=128)
+chunks = text_splitter.split_text(text)
+
+
+vector_store = FAISS.from_texts(chunks, embed_model)
+
+
+vector_store.save_local('./FAISS_DB')
+
+
+retriever = vector_store.as_retriever()
+
+
+retrieval_qa_chat_prompt = PromptTemplate(
+input_variables=["context", "input"],
+template=
+        '''
+        %INSTRUCTIONS:
+        You are a chatbot please answer the user query as best as you can with the respect to the context
+
+        %CONTEXT: {context}
+        %QUESTION: {input}
+
+        ''')
+
+
+combine_docs_chain = create_stuff_documents_chain(
+    llm, retrieval_qa_chat_prompt
+)
+
+
+retrieval_chain = create_retrieval_chain(retriever, combine_docs_chain)    
+
+
+response = retrieval_chain.invoke({"input": "Tell me name of monkeys and where do they live"})
+
+
+response['answer']
